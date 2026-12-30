@@ -1,10 +1,10 @@
 {
-  "version": "1.1.5",
-  "build": 9,
-  "notes": "新增CB原版复刻纯纸盘策略：1:1复刻cbook.io固定止盈(+3.63%即刻全平无移盈)、普通-7%/快币-4.26%两档硬止损与全市场零成交额过滤",
-  "publishedAt": "2026-12-30 22:01:08 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.5/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.5",
-  "apkSizeBytes": 3623448,
-  "apkSha256": "0b657c345582fb36bf71300021d6bc4231c1f0defdfab2e12adcf1e9a44239a0"
+  "version": "1.1.6",
+  "build": 10,
+  "notes": "新增CB原版复刻·空纯纸盘策略：1:1镜像做空(500根跌幅>30%深度反弹挂V1×1.035限价空、跌回V1价固定止盈全平、普通+7%/快币+4.26%两档硬止损、创500根新高拒空)",
+  "publishedAt": "2026-12-30 22:54:41 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.6/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.6",
+  "apkSizeBytes": 3627544,
+  "apkSha256": "d4519ac00f724ddd96a0d16f8da8b4b7f53384fe48a42a49dab39f8b06b46ff8"
 }
