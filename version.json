@@ -1,10 +1,10 @@
 {
-  "version": "1.1.2",
-  "build": 6,
-  "notes": "1. CB全量V1 新增价格失效撤单：挂单之后完整收盘的 15m K 线若未触及挂单价且收盘价严格 > 信号价×1.10，立即撤单释放 100U 保证金；\n2. CB全量V1 兜底超时撤单统一调整为 12 小时，防冷门横盘死单长期锁死保证金；\n3. 电脑测试网后端与网页/APP 自主纸盘均已同步生效。",
-  "publishedAt": "2026-12-30 13:31:22 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.2/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.2",
+  "version": "1.1.3",
+  "build": 7,
+  "notes": "CB全量V1挂单筛选栏常驻显示6大周期(含15m/2h数量)；Testnet资金费率屏蔽门槛调整为>+0.20%/8h",
+  "publishedAt": "2026-12-30 17:37:09 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.3/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.3",
   "apkSizeBytes": 3619352,
-  "apkSha256": "c08bfc3c08b386c9fc8864d284efc495ce2ffb55a83029309e375d0d24e60023"
+  "apkSha256": "3bdd16c7392d1229adc0224a442c7d5929ba2c83467fe6109d2700378f36d563"
 }
