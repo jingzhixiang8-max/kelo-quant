@@ -1,0 +1,10 @@
+{
+  "version": "1.1.0",
+  "build": 4,
+  "notes": "1. 新增安卓应用内自动检测更新、带进度条下载并一键拉起安装；\n2. 启用固定发布签名与版本自动递增，后续更新可直接覆盖升级不丢配置；\n3. 市场版块爆仓数据与顶栏行情 WebSocket 升级为全实时推送（币安WS + Gate/OKX）。",
+  "publishedAt": "2026-12-30 10:17:58 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.0/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.0",
+  "apkSizeBytes": 3615256,
+  "apkSha256": "ebb935c852d99b6d645f7ad37d5f0a4f1c271b05814506f3bd5d47d4aa30d4c0"
+}
