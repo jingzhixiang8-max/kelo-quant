@@ -62,19 +62,17 @@ def main() -> None:
         '    <color name="colorPrimary">#2246B5</color>\n'
         '    <color name="colorPrimaryDark">#162D7A</color>\n'
         '    <color name="colorAccent">#3AC79B</color>\n'
-        '    <color name="ic_launcher_background">#2246B5</color>\n'
         "</resources>\n",
         encoding="utf-8",
     )
     bg_xml = values_dir / "ic_launcher_background.xml"
-    if bg_xml.exists():
-        bg_xml.write_text(
-            '<?xml version="1.0" encoding="utf-8"?>\n'
-            "<resources>\n"
-            '    <color name="ic_launcher_background">#2246B5</color>\n'
-            "</resources>\n",
-            encoding="utf-8",
-        )
+    bg_xml.write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<resources>\n"
+        '    <color name="ic_launcher_background">#2246B5</color>\n'
+        "</resources>\n",
+        encoding="utf-8",
+    )
 
     # 5. Generate crisp mipmap launcher icons & adaptive foregrounds from 1024px masters
     icon_src = repo_root / "icons" / "icon-1024.png"
