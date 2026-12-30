@@ -39,16 +39,34 @@ jobs:
       - name: Install Python Pillow for mipmap generation
         run: python3 -m pip install --quiet pillow
 
+      - name: Resolve Release Version Metadata
+        id: meta
+        run: |
+          python3 - << 'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from pathlib import Path
+          run_num = int(os.environ.get("GITHUB_RUN_NUMBER") or "1")
+          meta = {"version": "1.0.0", "build": run_num, "notes": ""}
+          for p in (Path("android-template/release-meta.json"), Path("version.json")):
+              if p.is_file():
+                  meta.update(json.loads(p.read_text(encoding="utf-8")))
+                  break
+          ver = str(meta.get("version") or "1.0.0").strip()
+          bld = max(int(meta.get("build") or 1), run_num)
+          print(f"version={ver}")
+          print(f"build={bld}")
+          PY
+
       - name: Initialize Capacitor 6 Android project
         run: |
           mkdir -p /tmp/kelo-cap/www
           cp index.html manifest.webmanifest /tmp/kelo-cap/www/
           cp -r assets icons /tmp/kelo-cap/www/
 
-          cat << 'EOF' > /tmp/kelo-cap/package.json
+          cat << EOF > /tmp/kelo-cap/package.json
           {
             "name": "kelo-quant-android",
-            "version": "1.0.0",
+            "version": "${{ steps.meta.outputs.version }}",
             "private": true,
             "dependencies": {
               "@capacitor/android": "^6.2.0",
@@ -108,18 +126,21 @@ jobs:
           UNSIGNED_APK="/tmp/kelo-cap/android/app/build/outputs/apk/release/app-release-unsigned.apk"
           ALIGNED_APK="/tmp/kelo-cap/kelo-quant-aligned.apk"
           SIGNED_APK="/tmp/kelo-cap/kelo-quant-android.apk"
-          KEYSTORE="/tmp/kelo-cap/kelo-release.jks"
+          KEYSTORE="/tmp/kelo-cap/kelo-release.p12"
 
           if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
             echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$KEYSTORE"
             KS_PASS="${{ secrets.ANDROID_KEYSTORE_PASS }}"
             KEY_ALIAS="${{ secrets.ANDROID_KEY_ALIAS }}"
             KEY_PASS="${{ secrets.ANDROID_KEY_PASS }}"
+            KS_TYPE="PKCS12"
+            echo "Signing with persistent GitHub Secret release keystore."
           else
             KS_PASS="keloquant2026"
             KEY_ALIAS="keloquant"
             KEY_PASS="keloquant2026"
-            keytool -genkeypair -v -keystore "$KEYSTORE" \
+            KS_TYPE="PKCS12"
+            keytool -genkeypair -v -keystore "$KEYSTORE" -storetype PKCS12 \
               -storepass "$KS_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Kelo Quant, OU=Quant, O=KeloQuant, L=Shanghai, S=SH, C=CN"
@@ -128,12 +149,13 @@ jobs:
           "$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
           "$BUILD_TOOLS/apksigner" sign \
             --ks "$KEYSTORE" \
+            --ks-type "$KS_TYPE" \
             --ks-pass "pass:$KS_PASS" \
             --ks-key-alias "$KEY_ALIAS" \
             --key-pass "pass:$KEY_PASS" \
             --out "$SIGNED_APK" \
             "$ALIGNED_APK"
-          "$BUILD_TOOLS/apksigner" verify --verbose "$SIGNED_APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SIGNED_APK"
           ls -lh "$SIGNED_APK"
 
       - name: Upload APK Workflow Artifact
@@ -146,22 +168,34 @@ jobs:
       - name: Publish Signed APK to GitHub Release (latest)
         env:
           GH_TOKEN: ${{ github.token }}
+          APP_VER: ${{ steps.meta.outputs.version }}
+          APP_BUILD: ${{ steps.meta.outputs.build }}
         run: |
-          TAG="v1.0.0"
-          NOTES="柯罗量化 安卓客户端（Release 签名版，Build #${GITHUB_RUN_NUMBER}）
-
-          功能亮点：
-          - 实时行情（WS 秒级推送）、市场情绪（恐慌贪婪 / 全网多空比 / 主力看多看空比 / USDT 溢价率）、重要快讯与币安实时爆仓
-          - US-NASQ 与 CB全量V1 双策略盯盘、单币市价平仓与一键全平
-          - 支持直连本机局域网 Wi-Fi（电脑端加 --allow-lan）或加密 HTTPS 远程控制后端与管理员后台
-          - 原生安卓深蓝图标、启动屏、沉浸状态栏与物理返回键适配"
+          TAG="v${APP_VER}"
+          NOTES_FILE="/tmp/kelo-cap/release-notes.txt"
+          python3 - << 'PY' > "$NOTES_FILE"
+          import json, os
+          from pathlib import Path
+          ver = os.environ["APP_VER"]
+          bld = os.environ["APP_BUILD"]
+          custom = ""
+          p = Path("android-template/release-meta.json")
+          if p.is_file():
+              custom = str(json.loads(p.read_text(encoding="utf-8")).get("notes") or "").strip()
+          print(f"柯罗量化 安卓客户端 v{ver}（Build #{bld} · 固定发布签名）\n")
+          if custom:
+              print("本次更新：")
+              print(custom)
+              print("")
+          print("安装说明：已启用固定签名，旧版升级请直接覆盖安装（首次从旧临时签名升级需先卸载旧版一次）。")
+          PY
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" /tmp/kelo-cap/kelo-quant-android.apk --clobber
-            gh release edit "$TAG" --title "柯罗量化 安卓版 v1.0.0" --notes "$NOTES"
+            gh release edit "$TAG" --title "柯罗量化 安卓版 v${APP_VER}" --notes-file "$NOTES_FILE" --latest
           else
             gh release create "$TAG" /tmp/kelo-cap/kelo-quant-android.apk \
-              --title "柯罗量化 安卓版 v1.0.0" \
-              --notes "$NOTES" \
+              --title "柯罗量化 安卓版 v${APP_VER}" \
+              --notes-file "$NOTES_FILE" \
               --latest
           fi
