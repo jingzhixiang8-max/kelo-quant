@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
-  "build": 5,
-  "notes": "1. 网页/APP 自主纸盘 CB全量V1 按原版对齐：15m 全量250币控速扫描、保证金够即继续挂单、15m K线低点/收盘回踩判定、15m 限价撮合与高低价止损（含12-29/12-30三项防误平修复）；\n2. 标的池按 5B 方案含 BTC、排除美股/ETF，同步币安真实步长/最小名义额与杠杆上限；\n3. 电脑测试网后端同步放开 CB全量V1 单轮3单限制并对齐 15m 回踩口径。",
-  "publishedAt": "2026-12-30 11:22:50 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.1/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.1",
+  "version": "1.1.2",
+  "build": 6,
+  "notes": "1. CB全量V1 新增价格失效撤单：挂单之后完整收盘的 15m K 线若未触及挂单价且收盘价严格 > 信号价×1.10，立即撤单释放 100U 保证金；\n2. CB全量V1 兜底超时撤单统一调整为 12 小时，防冷门横盘死单长期锁死保证金；\n3. 电脑测试网后端与网页/APP 自主纸盘均已同步生效。",
+  "publishedAt": "2026-12-30 13:31:22 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.2/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.2",
   "apkSizeBytes": 3619352,
-  "apkSha256": "2bb2521b8d86faa68242869309958837d6363f5ec1343368384bf9d0b3d3c73a"
+  "apkSha256": "c08bfc3c08b386c9fc8864d284efc495ce2ffb55a83029309e375d0d24e60023"
 }
