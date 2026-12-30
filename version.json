@@ -1,10 +1,10 @@
 {
-  "version": "1.1.6",
-  "build": 10,
-  "notes": "新增CB原版复刻·空纯纸盘策略：1:1镜像做空(500根跌幅>30%深度反弹挂V1×1.035限价空、跌回V1价固定止盈全平、普通+7%/快币+4.26%两档硬止损、创500根新高拒空)",
-  "publishedAt": "2026-12-30 22:54:41 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.6/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.6",
+  "version": "1.1.7",
+  "build": 11,
+  "notes": "优化CB原版复刻多/空扫描引擎：按24h振幅优先扫描高波动币、持久化扫描游标断点续扫、放宽K线超时至12秒并自动重试防掐断、6周期并发提速且各策略独立显示扫描状态",
+  "publishedAt": "2026-12-30 23:33:10 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.7/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.7",
   "apkSizeBytes": 3627544,
-  "apkSha256": "d4519ac00f724ddd96a0d16f8da8b4b7f53384fe48a42a49dab39f8b06b46ff8"
+  "apkSha256": "a85fe254e459293cf73da76da7c71b30ed226b54afeca6ad49891741c58164ca"
 }
