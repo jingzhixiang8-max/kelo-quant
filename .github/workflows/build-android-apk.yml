@@ -1,0 +1,167 @@
+name: Build 柯罗量化 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "icons/**"
+      - "android-template/**"
+      - ".github/workflows/build-android-apk.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-build
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kelo-quant static bundle
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python Pillow for mipmap generation
+        run: python3 -m pip install --quiet pillow
+
+      - name: Initialize Capacitor 6 Android project
+        run: |
+          mkdir -p /tmp/kelo-cap/www
+          cp index.html manifest.webmanifest /tmp/kelo-cap/www/
+          cp -r assets icons /tmp/kelo-cap/www/
+
+          cat << 'EOF' > /tmp/kelo-cap/package.json
+          {
+            "name": "kelo-quant-android",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/android": "^6.2.0",
+              "@capacitor/app": "^6.0.2",
+              "@capacitor/cli": "^6.2.0",
+              "@capacitor/core": "^6.2.0",
+              "@capacitor/splash-screen": "^6.0.3",
+              "@capacitor/status-bar": "^6.0.2"
+            }
+          }
+          EOF
+
+          cat << 'EOF' > /tmp/kelo-cap/capacitor.config.json
+          {
+            "appId": "com.keloquant.app",
+            "appName": "柯罗量化",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https",
+              "cleartext": true
+            },
+            "android": {
+              "allowMixedContent": true,
+              "backgroundColor": "#0b0f1a"
+            },
+            "plugins": {
+              "SplashScreen": {
+                "launchShowDuration": 900,
+                "backgroundColor": "#0b0f1a",
+                "showSpinner": false,
+                "androidScaleType": "CENTER_CROP"
+              },
+              "StatusBar": {
+                "overlaysWebView": false,
+                "backgroundColor": "#2246b5",
+                "style": "DARK"
+              }
+            }
+          }
+          EOF
+
+          cd /tmp/kelo-cap
+          npm install --no-audit --no-fund
+          npx cap add android
+          python3 "$GITHUB_WORKSPACE/android-template/prepare_android.py" "$GITHUB_WORKSPACE" /tmp/kelo-cap
+          npx cap sync android
+
+      - name: Build and Sign Release APK
+        run: |
+          cd /tmp/kelo-cap/android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          echo "Using Android Build-Tools: $BUILD_TOOLS"
+
+          UNSIGNED_APK="/tmp/kelo-cap/android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="/tmp/kelo-cap/kelo-quant-aligned.apk"
+          SIGNED_APK="/tmp/kelo-cap/kelo-quant-android.apk"
+          KEYSTORE="/tmp/kelo-cap/kelo-release.jks"
+
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$KEYSTORE"
+            KS_PASS="${{ secrets.ANDROID_KEYSTORE_PASS }}"
+            KEY_ALIAS="${{ secrets.ANDROID_KEY_ALIAS }}"
+            KEY_PASS="${{ secrets.ANDROID_KEY_PASS }}"
+          else
+            KS_PASS="keloquant2026"
+            KEY_ALIAS="keloquant"
+            KEY_PASS="keloquant2026"
+            keytool -genkeypair -v -keystore "$KEYSTORE" \
+              -storepass "$KS_PASS" -keypass "$KEY_PASS" -alias "$KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Kelo Quant, OU=Quant, O=KeloQuant, L=Shanghai, S=SH, C=CN"
+          fi
+
+          "$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-pass "pass:$KS_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "pass:$KEY_PASS" \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$SIGNED_APK"
+          ls -lh "$SIGNED_APK"
+
+      - name: Upload APK Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kelo-quant-android-apk
+          path: /tmp/kelo-cap/kelo-quant-android.apk
+          retention-days: 30
+
+      - name: Publish Signed APK to GitHub Release (latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.0"
+          NOTES="柯罗量化 安卓客户端（Release 签名版，Build #${GITHUB_RUN_NUMBER}）
+
+          功能亮点：
+          - 实时行情（WS 秒级推送）、市场情绪（恐慌贪婪 / 全网多空比 / 主力看多看空比 / USDT 溢价率）、重要快讯与币安实时爆仓
+          - US-NASQ 与 CB全量V1 双策略盯盘、单币市价平仓与一键全平
+          - 支持直连本机局域网 Wi-Fi（电脑端加 --allow-lan）或加密 HTTPS 远程控制后端与管理员后台
+          - 原生安卓深蓝图标、启动屏、沉浸状态栏与物理返回键适配"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" /tmp/kelo-cap/kelo-quant-android.apk --clobber
+            gh release edit "$TAG" --title "柯罗量化 安卓版 v1.0.0" --notes "$NOTES"
+          else
+            gh release create "$TAG" /tmp/kelo-cap/kelo-quant-android.apk \
+              --title "柯罗量化 安卓版 v1.0.0" \
+              --notes "$NOTES" \
+              --latest
+          fi
