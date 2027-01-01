@@ -1,10 +1,10 @@
 {
-  "version": "1.1.9",
-  "build": 13,
-  "notes": "停用纸盘CB原版复刻·空，上线1:1镜像空头纸盘策略「CB全量V2·空」（本金5,000U）：全市场500根深度反弹高空接针、普通+7%/快币+4.26%两档硬止损、≥35%收益回撤2成平空/≥150%收益回撤3成平空（衔接保底+120%只下移不倒退）、V1镜像双撤单（15m未碰挂空价且收盘<信号价×0.90撤单+12h超时兜底）",
-  "publishedAt": "2027-01-02 06:49:55 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.9/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.9",
+  "version": "1.1.10",
+  "build": 14,
+  "notes": "1. CB全量V2·空反弹阻力档位优化为实测最优 50% 中轴位（L+0.50×(H-L)，42天回测胜率66%唯一正期望、全市场出单匹配5,000U）；2. 行情接入币安永续 WebSocket(!miniTicker@arr) 零REST权重 + 全局 HTTP 429/418 自动冷却熔断 + 500根K线共享游标与并发去重，REST权重直降>85%彻底告别418限流",
+  "publishedAt": "2027-01-02 07:46:56 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.10/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.10",
   "apkSizeBytes": 3627544,
-  "apkSha256": "51fa62c266ba1c57b3bba522492d8d57ec52fba25b08af07551321e29b856830"
+  "apkSha256": "f16b0f3dfb048bc3a919c3234460a060d926359724a4b74392594407dc63c51a"
 }
