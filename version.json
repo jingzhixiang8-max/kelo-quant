@@ -1,10 +1,10 @@
 {
-  "version": "1.1.13",
-  "build": 17,
-  "notes": "接入 CB全量V2·空 实盘 (41U 配置A) 完整监控与控制（启停开单、立即扫描、撤单、实盘平仓与二次确认保护）；移除策略控制台自主纸盘栏及已暂停的 3 个策略，仅保留 CB全量V2 (Testnet) 与 CB全量V2·空 实盘",
-  "publishedAt": "2027-01-02 11:52:23 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.13/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.13",
+  "version": "1.1.14",
+  "build": 18,
+  "notes": "Testnet CB全量V2 升级为仅中周期 30m/1h 镜像多(38.2%~50%窄带 · amp>30%)；新增 Testnet CB全量V2·空 (30m/1h) 共享K线零额外权重；币安实盘升级为仅 30m 50/50 空+多(多腿 amp>30% · 总7槽/单边4槽/6仓)并修复前端多空双向方向显示",
+  "publishedAt": "2027-01-02 13:52:04 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.14/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.14",
   "apkSizeBytes": 3615256,
-  "apkSha256": "3448d1f610d38c82636d01843941c6b5d1e445624aee88dd17fddf10520ca294"
+  "apkSha256": "909dca1f0983212f7564f79aa5c4d2e0e5487107aece90ba8c50823c040ca5f4"
 }
