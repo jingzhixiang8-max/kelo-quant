@@ -1,7 +1,7 @@
 {
   "name": "柯罗量化",
   "short_name": "柯罗量化",
-  "description": "柯罗量化 - 实时市场行情、市场情绪、CB全量V2 与 CB全量V2·空 实盘 双策略、自动交易盯盘终端",
+  "description": "柯罗量化 - 实时市场行情、市场情绪、CB全量V2镜像多/V2空 (30m/1h) 与 30m多空实盘三策略自动交易盯盘终端",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
