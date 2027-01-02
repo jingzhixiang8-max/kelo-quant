@@ -1,10 +1,10 @@
 {
-  "version": "1.1.12",
-  "build": 16,
-  "notes": "停止 US-NASQ 与 CB原版复刻 策略自动运行（仅保留 CB全量V2 与配置A版 CB全量V2·空 自动扫描），停止态策略零 REST 请求，进一步降低币安 API 权重并彻底避免限流",
-  "publishedAt": "2027-01-02 10:55:56 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.12/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.12",
-  "apkSizeBytes": 3627544,
-  "apkSha256": "897a4ee89191afd56368782b2c77f0acea1860a4a553ccad4621532d8826c85e"
+  "version": "1.1.13",
+  "build": 17,
+  "notes": "接入 CB全量V2·空 实盘 (41U 配置A) 完整监控与控制（启停开单、立即扫描、撤单、实盘平仓与二次确认保护）；移除策略控制台自主纸盘栏及已暂停的 3 个策略，仅保留 CB全量V2 (Testnet) 与 CB全量V2·空 实盘",
+  "publishedAt": "2027-01-02 11:52:23 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.13/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.13",
+  "apkSizeBytes": 3615256,
+  "apkSha256": "3448d1f610d38c82636d01843941c6b5d1e445624aee88dd17fddf10520ca294"
 }
