@@ -1,10 +1,10 @@
 {
-  "version": "1.1.10",
-  "build": 14,
-  "notes": "1. CB全量V2·空反弹阻力档位优化为实测最优 50% 中轴位（L+0.50×(H-L)，42天回测胜率66%唯一正期望、全市场出单匹配5,000U）；2. 行情接入币安永续 WebSocket(!miniTicker@arr) 零REST权重 + 全局 HTTP 429/418 自动冷却熔断 + 500根K线共享游标与并发去重，REST权重直降>85%彻底告别418限流",
-  "publishedAt": "2027-01-02 07:46:56 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.10/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.10",
+  "version": "1.1.11",
+  "build": 15,
+  "notes": "CB全量V2·空 升级为 52 天回测全面第一的「配置 A 高低周期互补版」（30m/1h 38.2%~50% 专属带 + 2h/4h 23.6% 贴线弱反弹区，去掉噪音 15m 与 1d），胜率与收益回撤比大幅提升，同时再省 33% 币安 K 线权重",
+  "publishedAt": "2027-01-02 10:17:33 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.11/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.11",
   "apkSizeBytes": 3627544,
-  "apkSha256": "f16b0f3dfb048bc3a919c3234460a060d926359724a4b74392594407dc63c51a"
+  "apkSha256": "41c2fd7180d69585390431bb95524ceec83107d3f21fb25a6c15244fffd3e6c9"
 }
