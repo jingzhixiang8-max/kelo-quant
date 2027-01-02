@@ -1,10 +1,10 @@
 {
-  "version": "1.1.11",
-  "build": 15,
-  "notes": "CB全量V2·空 升级为 52 天回测全面第一的「配置 A 高低周期互补版」（30m/1h 38.2%~50% 专属带 + 2h/4h 23.6% 贴线弱反弹区，去掉噪音 15m 与 1d），胜率与收益回撤比大幅提升，同时再省 33% 币安 K 线权重",
-  "publishedAt": "2027-01-02 10:17:33 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.11/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.11",
+  "version": "1.1.12",
+  "build": 16,
+  "notes": "停止 US-NASQ 与 CB原版复刻 策略自动运行（仅保留 CB全量V2 与配置A版 CB全量V2·空 自动扫描），停止态策略零 REST 请求，进一步降低币安 API 权重并彻底避免限流",
+  "publishedAt": "2027-01-02 10:55:56 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.12/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.12",
   "apkSizeBytes": 3627544,
-  "apkSha256": "41c2fd7180d69585390431bb95524ceec83107d3f21fb25a6c15244fffd3e6c9"
+  "apkSha256": "897a4ee89191afd56368782b2c77f0acea1860a4a553ccad4621532d8826c85e"
 }
