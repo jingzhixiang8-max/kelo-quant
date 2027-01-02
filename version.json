@@ -1,10 +1,10 @@
 {
-  "version": "1.1.14",
-  "build": 18,
-  "notes": "Testnet CB全量V2 升级为仅中周期 30m/1h 镜像多(38.2%~50%窄带 · amp>30%)；新增 Testnet CB全量V2·空 (30m/1h) 共享K线零额外权重；币安实盘升级为仅 30m 50/50 空+多(多腿 amp>30% · 总7槽/单边4槽/6仓)并修复前端多空双向方向显示",
-  "publishedAt": "2027-01-02 13:52:04 +08:00",
-  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.14/kelo-quant-android.apk",
-  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.14",
+  "version": "1.1.15",
+  "build": 19,
+  "notes": "原生支持 Tailscale 私人加密组网（放行 100.64.0.0/10 固定 IP 与 https://*.ts.net），离开家通过手机 4G/5G 也能安全直连家里电脑的 8788 网关查看并控制测试网与实盘策略，公网零暴露",
+  "publishedAt": "2027-01-02 14:17:01 +08:00",
+  "apkUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/download/v1.1.15/kelo-quant-android.apk",
+  "releasePageUrl": "https://github.com/jingzhixiang8-max/kelo-quant/releases/tag/v1.1.15",
   "apkSizeBytes": 3615256,
-  "apkSha256": "909dca1f0983212f7564f79aa5c4d2e0e5487107aece90ba8c50823c040ca5f4"
+  "apkSha256": "355b687c5536077351cdee9b41853750b56f055dac8d7a5739a2882a5b170a43"
 }
